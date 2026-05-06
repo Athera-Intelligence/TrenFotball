@@ -1,10 +1,8 @@
-import Navbar from "../../components/Navbar";
 import Sponsor from "../../components/Sponsor";
 
 export default function AboutPage() {
   return (
     <div className="min-h-full flex flex-col bg-zinc-50 dark:bg-black">
-      <Navbar />
       <main className="mx-auto w-full max-w-4xl px-6 py-10">
         <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
           Om oss

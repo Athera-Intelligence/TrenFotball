@@ -1,4 +1,3 @@
-import Navbar from "../../components/Navbar";
 import exercises from "../../data/exercises.json";
 import AgeFilter from "../../components/AgeFilter";
 import ExerciseCard from "../../components/ExerciseCard";
@@ -6,7 +5,6 @@ import ExerciseCard from "../../components/ExerciseCard";
 export default function ExercisesPage() {
   return (
     <div className="min-h-full flex flex-col bg-zinc-50 dark:bg-black">
-      <Navbar />
       <main className="mx-auto w-full max-w-4xl px-6 py-10">
         <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
           Øvelser
