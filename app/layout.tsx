@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
+import { Sponsor } from "../components/Sponsor";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,6 +24,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[#040202]">
         <Navbar />
         {children}
+        <Sponsor name="Din Sponsor" websiteUrl="https://example.com" />
       </body>
     </html>
   );
