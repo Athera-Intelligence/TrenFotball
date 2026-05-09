@@ -1,29 +1,58 @@
+/* Globale stiler for TrenFotball – design system */
 @import "tailwindcss";
 
 :root {
-  /* TrenFotball design system */
-  --color-background: #040202;
-  --color-background-secondary: #452101;
-  --color-primary: #ff7a1a;
-  --color-text-primary: #fefefe;
-  --color-text-secondary: #a1a1aa;
-  --radius: 8px;
-  --space: 8px;
-
-  /* Typography */
+  --color-bg: #040202;
+  --color-bg-secondary: #1a1209;
+  --color-orange: #FF7A1A;
+  --color-orange-hover: #e06810;
+  --color-text-primary: #FEFEFE;
+  --color-text-secondary: #A1A1AA;
   --font-sans: var(--font-inter);
+  --radius: 8px;
 }
 
 @theme inline {
-  --color-background: var(--color-background);
   --font-sans: var(--font-sans);
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--color-background);
+  background: var(--color-bg);
   color: var(--color-text-primary);
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji",
-    "Segoe UI Emoji";
+    BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
   color-scheme: dark;
+  min-height: 100dvh;
+}
+
+/* Utility klasser for design systemet */
+.text-orange {
+  color: var(--color-orange);
+}
+
+.bg-orange {
+  background: var(--color-orange);
+}
+
+.btn-orange {
+  background: var(--color-orange);
+  color: white;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.btn-orange:hover {
+  background: var(--color-orange-hover);
 }
