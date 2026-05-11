@@ -1,0 +1,87 @@
+/*
+ * app/ovelser/[id]/page.tsx
+ * Enkeltøvelse – viser video, tittel og beskrivelse for én øvelse.
+ * FASE 2: Bytt getExerciseById() med Supabase-kall i lib/exercises.ts
+ */
+
+import { notFound }   from "next/navigation"
+import Link           from "next/link"
+import { ArrowLeft }  from "lucide-react"
+import { Navbar }     from "@/components/Navbar"
+import { VideoPlayer } from "@/components/VideoPlayer"
+import { Sponsor }    from "@/components/Sponsor"
+import { getExerciseById, getExercises } from "@/lib/exercises"
+
+interface PageProps {
+  params: Promise<{ id: string }>
+}
+
+/* Generer statiske URL-er for alle øvelser ved build */
+export async function generateStaticParams() {
+  return getExercises().map((e) => ({ id: e.id }))
+}
+
+/* SEO-metadata per øvelse */
+export async function generateMetadata({ params }: PageProps) {
+  const { id } = await params
+  const exercise = getExerciseById(id)
+  if (!exercise) return { title: "Øvelse ikke funnet" }
+  return { title: exercise.title, description: exercise.description }
+}
+
+export default async function ExercisePage({ params }: PageProps) {
+  const { id } = await params
+
+  // FASE 2: Koble til Supabase her via lib/exercises.ts
+  const exercise = getExerciseById(id)
+  if (!exercise) notFound()
+
+  return (
+    <div className="min-h-screen bg-[#040202]">
+      <Navbar />
+
+      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+
+        {/* Tilbake-knapp */}
+        <Link
+          href="/ovelser"
+          className="mb-6 inline-flex items-center gap-2 text-sm text-[#A1A1AA] transition-colors hover:text-white"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Tilbake til øvelser
+        </Link>
+
+        {/* Videospiller */}
+        <div className="mb-8">
+          <VideoPlayer vimeoId={exercise.vimeoId} title={exercise.title} />
+        </div>
+
+        {/* Øvelsesinformasjon */}
+        <div>
+          {/* Nummer og aldersgruppe */}
+          <div className="mb-2 flex items-center gap-3">
+            <span className="text-3xl font-bold text-[#FF7A1A]">
+              {exercise.number}
+            </span>
+            <span className="rounded-full bg-[#1a1209] px-3 py-1 text-xs text-[#A1A1AA]">
+              {exercise.ageGroup}
+            </span>
+          </div>
+
+          {/* Tittel */}
+          <h1 className="mb-4 text-2xl font-bold text-white sm:text-3xl">
+            {exercise.title}
+          </h1>
+
+          {/* Beskrivelse */}
+          <p className="text-lg leading-relaxed text-[#A1A1AA]">
+            {exercise.description}
+          </p>
+        </div>
+
+      </main>
+
+      <Sponsor />
+    </div>
+  )
+}
