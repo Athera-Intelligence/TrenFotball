@@ -9,7 +9,7 @@ import { Sponsor }     from "@/components/Sponsor"
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#040202]">
+    <div className="min-h-screen bg-background">
       <Navbar />
       <main>
         <HeroSection />

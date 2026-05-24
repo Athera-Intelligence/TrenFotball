@@ -24,11 +24,12 @@ export default function ExercisesPage() {
   )
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#040202]">
+    <div className="flex min-h-screen flex-col bg-background">
       <Navbar />
 
       <main className="flex-1 pb-16">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        {/* pt-24 clears the 80px fixed navbar with breathing room */}
+        <div className="mx-auto max-w-7xl px-4 pb-8 pt-24 sm:px-6 lg:px-8">
 
           <h1 className="mb-8 text-3xl font-bold text-white">Øvelser</h1>
 

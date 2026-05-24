@@ -13,13 +13,14 @@
 
 import Link from "next/link"
 
+// Static config — lives outside the component so it is not recreated on every render.
+const SPONSOR = {
+  name:       "Sponsor AS",
+  websiteUrl: "https://example.com",
+  logoUrl:    "/images/sponsor-logo.png", // legg logofilen i /public/images/
+}
+
 export function Sponsor() {
-  /* --- Sponsordata – oppdater disse når sponsor er klar --- */
-  const sponsor = {
-    name:       "Sponsor AS",
-    websiteUrl: "https://example.com",
-    logoUrl:    "/images/sponsor-logo.png", // Legg logoen her
-  }
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/[0.06] bg-[#0a0505]">
@@ -38,7 +39,7 @@ export function Sponsor() {
 
           {/* Sponsor-logo og navn – klikk åpner sponsors nettside */}
           <Link
-            href={sponsor.websiteUrl}
+            href={SPONSOR.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 transition-opacity hover:opacity-80"
@@ -49,8 +50,8 @@ export function Sponsor() {
               når logoen er lagt i /public/images/sponsor-logo.png
 
               <img
-                src={sponsor.logoUrl}
-                alt={sponsor.name}
+                src={SPONSOR.logoUrl}
+                alt={SPONSOR.name}
                 className="h-6 w-auto"
               />
             */}
@@ -60,7 +61,7 @@ export function Sponsor() {
               Logo her
             </div>
 
-            <span className="text-sm font-semibold text-white">{sponsor.name}</span>
+            <span className="text-sm font-semibold text-white">{SPONSOR.name}</span>
           </Link>
         </div>
 

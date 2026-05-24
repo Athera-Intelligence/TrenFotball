@@ -48,6 +48,12 @@
   --popover-foreground:   var(--text-main);
 }
 
+/*
+ * @theme inline tells Tailwind v4 to inline these values directly into utilities
+ * instead of emitting a :root custom property. This means var(--font-logo) below
+ * is NOT a circular reference — it resolves to the property Next.js injects on
+ * the <html> element via the font variable class, not to itself.
+ */
 @theme inline {
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-logo: var(--font-logo), 'Encode Sans Expanded', sans-serif;

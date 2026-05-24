@@ -5,6 +5,7 @@
  */
 
 import type { Metadata } from "next"
+import type { ReactNode } from "react"
 import { Navbar }  from "@/components/Navbar"
 import { Sponsor } from "@/components/Sponsor"
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-[#040202]">
+    <div className="min-h-screen bg-background">
       <Navbar />
 
       <main className="pb-20">
@@ -130,7 +131,7 @@ export default function AboutPage() {
 }
 
 /* ── Hjelpkomponent: seksjon med oransje strek ──────────── */
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
       <h2 className="mb-4 flex items-center gap-3 text-xl font-bold text-white">

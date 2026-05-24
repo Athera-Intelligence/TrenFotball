@@ -18,7 +18,7 @@ const FEATURES = [
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[#040202]">
+    <section className="relative min-h-screen overflow-hidden bg-background">
 
       {/* Bakgrunnsbilde – laptop og telefon fra Figma */}
       <div className="pointer-events-none absolute inset-0">

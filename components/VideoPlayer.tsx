@@ -10,6 +10,8 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+// Type-only import: gives us proper typing with zero runtime cost and no SSR side-effects.
+import type Player from "@vimeo/player"
 
 interface VideoPlayerProps {
   vimeoId: string   // ID fra Vimeo-URL: vimeo.com/[vimeoId]
@@ -18,20 +20,21 @@ interface VideoPlayerProps {
 
 export function VideoPlayer({ vimeoId, title }: VideoPlayerProps) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const playerRef    = useRef<unknown>(null)
+  // Player | null because the instance only exists after the async init below.
+  const playerRef    = useRef<Player | null>(null)
 
   useEffect(() => {
-    /* Laster Vimeo Player dynamisk for å unngå SSR-feil */
     const initPlayer = async () => {
       if (!containerRef.current) return
 
-      /* Rydd opp eksisterende spiller før ny lastes */
       if (playerRef.current) {
-        try { await (playerRef.current as { destroy: () => Promise<void> }).destroy() }
-        catch { /* ignorer feil ved destruering */ }
+        try { await playerRef.current.destroy() }
+        catch { /* ignore errors during teardown */ }
       }
 
       try {
+        // Dynamic import keeps the Vimeo SDK out of the SSR bundle.
+        // The SDK accesses window/document on load and must only run in the browser.
         const Vimeo = (await import("@vimeo/player")).default
         playerRef.current = new Vimeo(containerRef.current, {
           id: parseInt(vimeoId),
@@ -47,11 +50,10 @@ export function VideoPlayer({ vimeoId, title }: VideoPlayerProps) {
 
     initPlayer()
 
-    /* Rydd opp spiller når komponenten fjernes fra DOM */
     return () => {
       if (playerRef.current) {
-        try { (playerRef.current as { destroy: () => void }).destroy() }
-        catch { /* ignorer */ }
+        try { playerRef.current.destroy() }
+        catch { /* ignore */ }
       }
     }
   }, [vimeoId])

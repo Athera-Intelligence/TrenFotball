@@ -12,6 +12,7 @@ import { VideoPlayer } from "@/components/VideoPlayer"
 import { Sponsor }    from "@/components/Sponsor"
 import { getExerciseById, getExercises } from "@/lib/exercises"
 
+// Next.js 15: params is a Promise. Always await before reading route segments.
 interface PageProps {
   params: Promise<{ id: string }>
 }
@@ -34,13 +35,14 @@ export default async function ExercisePage({ params }: PageProps) {
 
   // FASE 2: Koble til Supabase her via lib/exercises.ts
   const exercise = getExerciseById(id)
-  if (!exercise) notFound()
+  if (!exercise) return notFound()
 
   return (
-    <div className="min-h-screen bg-[#040202]">
+    <div className="min-h-screen bg-background">
       <Navbar />
 
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+      {/* pt-24 clears the 80px fixed navbar with breathing room */}
+      <main className="mx-auto max-w-4xl px-4 pb-8 pt-24 sm:px-6 lg:px-8">
 
         {/* Tilbake-knapp */}
         <Link

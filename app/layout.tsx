@@ -5,7 +5,9 @@
  */
 
 import type { Metadata, Viewport } from "next"
+import type { ReactNode } from "react"
 import { Inter, Encode_Sans_Expanded } from "next/font/google"
+// @ts-ignore: allow global CSS import without explicit module declarations
 import "./globals.css"
 
 /* Inter – brødtekst og UI */
@@ -46,11 +48,11 @@ export const viewport: Viewport = {
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: ReactNode
 }) {
   return (
     <html lang="no" className={`${inter.variable} ${encodeSans.variable}`}>
-      <body className="min-h-screen bg-[#040202] font-sans text-white antialiased">
+      <body className="min-h-screen bg-background font-sans text-white antialiased">
         {children}
       </body>
     </html>

@@ -16,7 +16,8 @@ export function getCurrentUser(): User | null {
   return null
 }
 
-/** Sjekker om noen er logget inn */
+// FASE 2 note: when getCurrentUser() becomes async (Supabase), this must also
+// become async — every call site will need to be updated at the same time.
 export function isLoggedIn(): boolean {
   return getCurrentUser() !== null
 }
