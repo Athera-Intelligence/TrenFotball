@@ -23,8 +23,8 @@ export function AgeFilter({ selected, onChange }: AgeFilterProps) {
           onClick={() => onChange(null)}
           className={`shrink-0 rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
             selected === null
-              ? "border-[#FF7A1A] bg-[#FF7A1A] text-white"
-              : "border-[#FF7A1A]/50 bg-transparent text-[#A1A1AA] hover:border-[#FF7A1A] hover:text-white"
+              ? "border-[#F27405] bg-[#F27405] text-[#F2F2F2]"
+              : "border-[#F27405]/50 bg-transparent text-[#A1A1AA] hover:border-[#F27405] hover:text-[#F2F2F2]"
           }`}
         >
           Alle øvelser
@@ -37,8 +37,8 @@ export function AgeFilter({ selected, onChange }: AgeFilterProps) {
             onClick={() => onChange(group)}
             className={`shrink-0 rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
               selected === group
-                ? "border-[#FF7A1A] bg-[#FF7A1A] text-white"
-                : "border-[#FF7A1A]/50 bg-transparent text-[#A1A1AA] hover:border-[#FF7A1A] hover:text-white"
+                ? "border-[#F27405] bg-[#F27405] text-[#F2F2F2]"
+                : "border-[#F27405]/50 bg-transparent text-[#A1A1AA] hover:border-[#F27405] hover:text-[#F2F2F2]"
             }`}
           >
             {group}

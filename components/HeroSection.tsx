@@ -40,7 +40,7 @@ export function HeroSection() {
 
           {/* Tittel */}
           <h1 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
-            <span className="text-white">Planlegg fotballtrening</span>
+            <span className="text-[#F2F2F2]">Planlegg fotballtrening</span>
             <br />
             <span className="text-[#F27405]">på minutter</span>
           </h1>
@@ -52,7 +52,7 @@ export function HeroSection() {
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#F27405]/30 bg-[#F27405]/10 sm:h-10 sm:w-10">
                   <Icon className="h-4 w-4 text-[#F27405] sm:h-5 sm:w-5" />
                 </div>
-                <span className="text-base text-white sm:text-lg">{text}</span>
+                <span className="text-base text-[#F2F2F2] sm:text-lg">{text}</span>
               </li>
             ))}
           </ul>
@@ -61,7 +61,7 @@ export function HeroSection() {
           <div className="mt-8 sm:mt-10">
             <Link
               href="/ovelser"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F27405] px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[#e06810] sm:w-auto sm:px-8 sm:py-4 sm:text-lg"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F27405] px-6 py-3.5 text-base font-semibold text-[#F2F2F2] transition-colors hover:bg-[#e06810] sm:w-auto sm:px-8 sm:py-4 sm:text-lg"
             >
               Se øvelser
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">

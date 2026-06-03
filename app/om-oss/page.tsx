@@ -26,15 +26,15 @@ export default function AboutPage() {
 
           {/* Mørk bakgrunn med subtil oransje glow */}
           <div className="absolute inset-0 bg-[#0d0a08]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_0%,rgba(255,122,26,0.08),transparent_60%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_0%,rgba(242,116,5,0.08),transparent_60%)]" />
 
           {/* Grid-mønster */}
           <div
             className="absolute inset-0 opacity-40"
             style={{
               backgroundImage: `
-                linear-gradient(rgba(255,122,26,0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,122,26,0.04) 1px, transparent 1px)
+                linear-gradient(rgba(242,116,5,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(242,116,5,0.04) 1px, transparent 1px)
               `,
               backgroundSize: "40px 40px",
             }}
@@ -45,10 +45,10 @@ export default function AboutPage() {
 
           {/* Tittel */}
           <div className="absolute bottom-10 left-0 right-0 px-6 sm:px-12 lg:px-[120px]">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[3px] text-[#FF7A1A]">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[3px] text-[#F27405]">
               Om oss
             </p>
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-extrabold tracking-tight text-[#F2F2F2] sm:text-5xl lg:text-6xl">
               TrenFotball
             </h1>
           </div>
@@ -84,9 +84,9 @@ export default function AboutPage() {
               {["Ingen innlogging", "Ingen unødvendige funksjoner", "Bare fotballtrening"].map((point) => (
                 <li
                   key={point}
-                  className="flex items-center gap-3 rounded-lg border border-[#2a2015] bg-[#1a1209] px-4 py-3 text-white transition-colors hover:border-[#FF7A1A]/30"
+                  className="flex items-center gap-3 rounded-lg border border-[#2a2015] bg-[#1a1209] px-4 py-3 text-[#F2F2F2] transition-colors hover:border-[#F27405]/30"
                 >
-                  <span className="font-bold text-[#FF7A1A]">✓</span>
+                  <span className="font-bold text-[#F27405]">✓</span>
                   {point}
                 </li>
               ))}
@@ -118,7 +118,7 @@ export default function AboutPage() {
           <footer className="border-t border-white/[0.08] pt-8 text-center">
             <p className="text-[#A1A1AA]">
               TrenFotball er startet av{" "}
-              <span className="font-semibold text-white">Svein J. Mo</span>.
+              <span className="font-semibold text-[#F2F2F2]">Svein J. Mo</span>.
             </p>
           </footer>
 
@@ -134,9 +134,9 @@ export default function AboutPage() {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="mb-4 flex items-center gap-3 text-xl font-bold text-white">
+      <h2 className="mb-4 flex items-center gap-3 text-xl font-bold text-[#F2F2F2]">
         {/* Oransje strek */}
-        <span className="h-6 w-[3px] shrink-0 rounded-full bg-[#FF7A1A]" />
+        <span className="h-6 w-[3px] shrink-0 rounded-full bg-[#F27405]" />
         {title}
       </h2>
       <div className="text-lg leading-relaxed text-[#A1A1AA]">

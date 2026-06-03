@@ -47,7 +47,7 @@ export default async function ExercisePage({ params }: PageProps) {
         {/* Tilbake-knapp */}
         <Link
           href="/ovelser"
-          className="mb-6 inline-flex items-center gap-2 text-sm text-[#A1A1AA] transition-colors hover:text-white"
+          className="mb-6 inline-flex items-center gap-2 text-sm text-[#A1A1AA] transition-colors hover:text-[#F2F2F2]"
         >
           <ArrowLeft className="h-4 w-4" />
           Tilbake til øvelser
@@ -62,7 +62,7 @@ export default async function ExercisePage({ params }: PageProps) {
         <div>
           {/* Nummer og aldersgruppe */}
           <div className="mb-2 flex items-center gap-3">
-            <span className="text-3xl font-bold text-[#FF7A1A]">
+            <span className="text-3xl font-bold text-[#F27405]">
               {exercise.number}
             </span>
             <span className="rounded-full bg-[#1a1209] px-3 py-1 text-xs text-[#A1A1AA]">
@@ -71,7 +71,7 @@ export default async function ExercisePage({ params }: PageProps) {
           </div>
 
           {/* Tittel */}
-          <h1 className="mb-4 text-2xl font-bold text-white sm:text-3xl">
+          <h1 className="mb-4 text-2xl font-bold text-[#F2F2F2] sm:text-3xl">
             {exercise.title}
           </h1>
 

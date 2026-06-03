@@ -46,14 +46,14 @@ export function Navbar() {
 
           {/* Tekst: "tren" hvit + "fotball" oransje */}
           <span className="font-logo text-[19px] font-bold leading-9" style={{ letterSpacing: "-0.6px" }}>
-            <span className="text-white">tren</span>
+            <span className="text-[#F2F2F2]">tren</span>
             <span className="text-[#F27405]">fotball</span>
           </span>
         </Link>
 
         {/* Desktop-lenker */}
         <div className="hidden items-center gap-[38px] md:flex">
-          <Link href="/om-oss" className="text-base font-medium text-[#EFEFEF] transition-colors hover:text-[#F27405]">
+          <Link href="/om-oss" className="text-base font-medium text-[#F2F2F2] transition-colors hover:text-[#F27405]">
             Om oss
           </Link>
 
@@ -63,8 +63,8 @@ export function Navbar() {
             href="/ovelser"
             className={`rounded-[10px] px-6 py-2 text-base font-medium transition-colors ${
               onExercisePage
-                ? "bg-[#e06810] text-white"
-                : "bg-[#F27405] text-[#452101] hover:bg-[#e06810] hover:text-white"
+                ? "bg-[#e06810] text-[#F2F2F2]"
+                : "bg-[#F27405] text-[#452101] hover:bg-[#e06810] hover:text-[#F2F2F2]"
             }`}
           >
             Øvelser
@@ -74,7 +74,7 @@ export function Navbar() {
         {/* Hamburger-knapp – kun mobil */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="rounded-lg p-2 text-white transition-colors hover:bg-white/10 md:hidden"
+          className="rounded-lg p-2 text-[#F2F2F2] transition-colors hover:bg-white/10 md:hidden"
           aria-label={menuOpen ? "Lukk meny" : "Åpne meny"}
         >
           {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -85,10 +85,10 @@ export function Navbar() {
       {menuOpen && (
         <div className="border-t border-white/10 bg-[#1C1917]/90 py-4 backdrop-blur-sm md:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4">
-            <Link href="/om-oss" onClick={() => setMenuOpen(false)} className="text-base font-medium text-[#EFEFEF] hover:text-[#F27405]">
+            <Link href="/om-oss" onClick={() => setMenuOpen(false)} className="text-base font-medium text-[#F2F2F2] hover:text-[#F27405]">
               Om oss
             </Link>
-            <Link href="/ovelser" onClick={() => setMenuOpen(false)} className="rounded-[10px] bg-[#F27405] px-6 py-2 text-center text-base font-medium text-[#452101] hover:bg-[#e06810] hover:text-white">
+            <Link href="/ovelser" onClick={() => setMenuOpen(false)} className="rounded-[10px] bg-[#F27405] px-6 py-2 text-center text-base font-medium text-[#452101] hover:bg-[#e06810] hover:text-[#F2F2F2]">
               Øvelser
             </Link>
           </div>

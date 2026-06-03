@@ -52,7 +52,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="no" className={`${inter.variable} ${encodeSans.variable}`}>
-      <body className="min-h-screen bg-background font-sans text-white antialiased">
+      <body className="min-h-screen bg-background font-sans text-[#F2F2F2] antialiased">
         {children}
       </body>
     </html>

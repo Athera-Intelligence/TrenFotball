@@ -33,7 +33,7 @@ export function Sponsor() {
 
         {/* Sponsor – midten */}
         <div className="flex items-center gap-3">
-          <span className="text-[11px] uppercase tracking-widest text-[#6b7280]">
+          <span className="text-[11px] uppercase tracking-widest text-[#A1A1AA]">
             Samarbeidspartner
           </span>
 
@@ -57,17 +57,17 @@ export function Sponsor() {
             */}
 
             {/* Placeholder – fjernes når ekte logo er klar */}
-            <div className="flex h-6 min-w-[80px] items-center justify-center rounded bg-white/[0.06] px-2 text-[11px] text-[#6b7280]">
+            <div className="flex h-6 min-w-[80px] items-center justify-center rounded bg-white/[0.06] px-2 text-[11px] text-[#A1A1AA]">
               Logo her
             </div>
 
-            <span className="text-sm font-semibold text-white">{SPONSOR.name}</span>
+            <span className="text-sm font-semibold text-[#F2F2F2]">{SPONSOR.name}</span>
           </Link>
         </div>
 
         {/* Utvikler-kreditt – høyre side */}
         <span className="ml-auto text-[10px] tracking-wide text-white/15">
-          Built by <span className="font-medium text-[#FF7A1A]/40">Jesse Yuu Laukvik</span>
+          Built by <span className="font-medium text-[#F27405]/40">Jesse Yuu Laukvik</span>
         </span>
 
       </div>
