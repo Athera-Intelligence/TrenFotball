@@ -1,1 +1,34 @@
-tsconfig.tsbuildinfo
+# === Dependencies ===
+/node_modules
+/.pnp
+.pnp.*
+
+# === Next.js build output ===
+/.next/
+/out/
+/build
+next-env.d.ts
+
+# === Production ===
+/dist
+
+# === TypeScript ===
+*.tsbuildinfo
+
+# === Environment variables (never commit secrets) ===
+.env
+.env.*
+!.env.example
+
+# === Logs ===
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# === OS / editor junk ===
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
