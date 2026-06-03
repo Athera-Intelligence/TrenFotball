@@ -1,7 +1,8 @@
 /*
  * components/ExerciseCard.tsx
- * Kort som viser én øvelse i grid-visningen.
- * Har hover-animasjon med skalering og oransje glød.
+ * Kort som viser én øvelse i grid-visningen på øvelsessiden.
+ * Bakgrunnsbilde (valgfritt) med mørk gradient, nummer øverst,
+ * tittel/beskrivelse nederst og en oransje play-knapp.
  * FASE 2: onSave-prop er klar for lagring til Supabase.
  */
 
@@ -15,33 +16,47 @@ interface ExerciseCardProps {
   number: number
   title: string
   description: string
+  image?: string
   // FASE 2: Aktiver for å lagre øvelser til brukerens konto
   onSave?: () => void
 }
 
-export function ExerciseCard({ id, number, title, description }: ExerciseCardProps) {
+export function ExerciseCard({ id, number, title, description, image }: ExerciseCardProps) {
   return (
     <Link href={`/ovelser/${id}`} className="group block">
-      <article className="relative h-full overflow-hidden rounded-lg bg-[#1a1209] p-5 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(242,116,5,0.3)]">
+      <article className="relative h-64 overflow-hidden rounded-lg bg-[#1a1209]">
 
-        {/* Subtil gradient-overlay ved hover */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+        {/* Bakgrunnsbilde (valgfritt) */}
+        {image && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={image}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        )}
 
-        <div className="relative">
-          {/* Øvelsenummer */}
-          <span className="text-2xl font-bold text-[#F27405]">{number}</span>
+        {/* Mørk gradient for lesbarhet */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10" />
 
-          {/* Tittel */}
-          <h3 className="mt-2 text-lg font-semibold text-[#F2F2F2]">{title}</h3>
+        {/* Øvelsenummer */}
+        <span className="absolute left-5 top-4 text-sm font-semibold text-[#F27405]">
+          {String(number).padStart(2, "0")}
+        </span>
 
-          {/* Beskrivelse */}
-          <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">{description}</p>
-
-          {/* Play-ikon – vises kun ved hover */}
-          <div className="mt-4 flex items-center gap-2 text-[#F27405] opacity-0 transition-opacity group-hover:opacity-100">
-            <Play className="h-5 w-5 fill-current" strokeWidth={2} />
-            <span className="text-sm font-medium">Se øvelse</span>
+        {/* Innhold nederst */}
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+          <div className="min-w-0">
+            <h3 className="text-lg font-semibold text-[#F2F2F2]">{title}</h3>
+            <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[#A1A1AA]">
+              {description}
+            </p>
           </div>
+
+          {/* Play-knapp – fylles ved hover */}
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#F27405] text-[#F27405] transition-colors group-hover:bg-[#F27405] group-hover:text-[#452101]">
+            <Play className="h-5 w-5 fill-current" strokeWidth={2} />
+          </span>
         </div>
       </article>
     </Link>

@@ -16,6 +16,7 @@ export interface Exercise {
   description: string
   ageGroup: string
   vimeoId: string
+  image?: string        // valgfritt bakgrunnsbilde for øvelseskort
 }
 
 /* --- Aldersgrupper --- */
@@ -72,6 +73,31 @@ const EXERCISES: Exercise[] = [
   { id: "bredde-2", number: 2, title: "Inkluderende øvelser",   description: "Øvelser tilpasset alle ferdighetsnivåer.",                ageGroup: "Breddefotball i verdensklasse", vimeoId: "000000020" },
   { id: "bredde-3", number: 3, title: "Lagbygging",             description: "Aktiviteter som styrker samholdet i laget.",              ageGroup: "Breddefotball i verdensklasse", vimeoId: "000000021" },
 ]
+
+/* --- Hovedkategorier (faner på øvelsessiden) ---
+ * Lagøvelser har alders-undergrupper; de andre har ingen.
+ */
+export interface Category {
+  id: string        // matcher ageGroup-verdien (eller prefiks for Lagøvelser)
+  label: string     // vist tekst i fanen
+  ages?: string[]   // alders-piller (kun Lagøvelser)
+}
+
+export const CATEGORIES: Category[] = [
+  { id: "Lagøvelser",                  label: "Lagøvelser",   ages: ["6-7 år", "8-9 år", "10-12 år", "13-19 år"] },
+  { id: "Keeperøvelser",               label: "Keeperøvelser" },
+  { id: "Egentrening",                 label: "Egentrening" },
+  { id: "Breddefotball i verdensklasse", label: "Breddefotball" },
+]
+
+/** Henter øvelser for en hovedkategori, ev. filtrert på alder (kun Lagøvelser). */
+export function getExercisesByCategory(category: string, age?: string): Exercise[] {
+  if (category === "Lagøvelser") {
+    if (!age) return EXERCISES.filter((e) => e.ageGroup.startsWith("Lagøvelser"))
+    return EXERCISES.filter((e) => e.ageGroup === `Lagøvelser ${age}`)
+  }
+  return EXERCISES.filter((e) => e.ageGroup === category)
+}
 
 /* --- Hjelpefunksjoner ---
  * FASE 2: Erstatt innholdet i disse funksjonene med Supabase-kall.
