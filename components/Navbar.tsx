@@ -21,7 +21,7 @@ export function Navbar() {
 
   return (
     <nav className="fixed left-0 right-0 top-0 z-50 h-20 bg-[#1C1917]/60 backdrop-blur-sm">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-[120px]">
+      <div className="mx-auto flex h-full items-center justify-between px-4 sm:px-6 lg:px-[120px]">
 
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 no-underline">
