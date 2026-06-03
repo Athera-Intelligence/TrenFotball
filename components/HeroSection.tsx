@@ -7,11 +7,11 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { Play, Calendar, Users, CheckCircle, ArrowRight } from "lucide-react"
+import { SquarePlay, Calendar, Users, CheckCircle, ChevronRight } from "lucide-react"
 
 /* Feature-punkter under tittelen */
 const FEATURES = [
-  { icon: Play,     text: "Finn øvelser raskt"      },
+  { icon: SquarePlay, text: "Finn øvelser raskt"    },
   { icon: Calendar, text: "Velg øvelser enkelt"      },
   { icon: Users,    text: "Vis øvelser til laget"    },
 ]
@@ -64,7 +64,7 @@ export function HeroSection() {
               className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F27405] px-6 py-4 text-base font-semibold text-[#452101] transition-colors hover:bg-[#e06810] sm:w-auto sm:px-8 sm:py-4 sm:text-lg"
             >
               Se øvelser
-              <ArrowRight className="h-5 w-5" strokeWidth={2} />
+              <ChevronRight className="h-5 w-5" strokeWidth={2} />
             </Link>
 
             {/* Gratis-tekst */}
