@@ -4,9 +4,12 @@
  * Viser tittel, feature-liste og CTA-knapp.
  *
  * Responsivt oppsett:
- *   - Desktop (md+): enhetsbildet ligger som bakgrunn til høyre, tekst over.
- *   - Mobil (<md):   enhetsbildet ligger øverst som en banner med gradient
- *                    øverst og nederst som smelter inn i bakgrunnen, tekst under.
+ *   - Desktop (md+): enhetsbildet ligger som bakgrunn til høyre, gradient
+ *                    venstre->høyre gjør teksten lesbar.
+ *   - Mobil (<md):   samme prinsipp – bildet som bakgrunn, tekst OVER bildet.
+ *                    Vertikale gradienter (topp + bunn) i bakgrunnsfargen
+ *                    smelter bildet inn i resten av siden, og et generelt
+ *                    mørkt lag holder teksten lesbar.
  * Bilde: /public/images/hero-devices.png
  */
 
@@ -23,42 +26,33 @@ const FEATURES = [
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-background md:min-h-screen">
+    <section className="relative min-h-screen overflow-hidden bg-background">
 
-      {/* Bakgrunnsbilde – kun desktop. På mobil vises bildet som banner øverst. */}
-      <div className="pointer-events-none absolute inset-0 hidden md:block">
+      {/* Bakgrunnsbilde – vises på ALLE skjermstørrelser.
+          Mobil sentrerer bildet, desktop høyrejusterer det. */}
+      <div className="pointer-events-none absolute inset-0">
         <Image
           src="/images/hero-devices.png"
           alt="TrenFotball på laptop og mobil"
           fill
-          className="object-cover md:object-right"
+          className="object-cover object-center md:object-right"
           priority
         />
       </div>
 
-      {/* Gradient-overlay – gjør venstre side lesbar (kun desktop) */}
+      {/* Desktop-overlay: gradient venstre -> høyre for lesbar tekst */}
       <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#040202] via-[#040202]/50 via-40% to-transparent md:block" />
 
-      {/* MOBIL: enhetsbildet øverst som banner.
-          Gradient øverst (bakgrunn -> gjennomsiktig) lar navbaren smelte inn,
-          gradient nederst (gjennomsiktig -> bakgrunn) glir over i teksten. */}
-      <div className="relative aspect-[4/3] w-full md:hidden">
-        <Image
-          src="/images/hero-devices.png"
-          alt="TrenFotball på laptop og mobil"
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-          priority
-        />
-        {/* Topp-gradient */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#040202] via-[#040202]/70 to-transparent" />
-        {/* Bunn-gradient */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#040202] via-[#040202]/80 to-transparent" />
-      </div>
+      {/* Mobil-overlay:
+          1) et generelt mørkt lag for lesbarhet
+          2) topp-gradient (bakgrunn -> gjennomsiktig) som smelter navbaren inn
+          3) bunn-gradient (gjennomsiktig -> bakgrunn) som glir over i siden */}
+      <div className="pointer-events-none absolute inset-0 bg-[#040202]/45 md:hidden" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#040202] to-transparent md:hidden" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#040202] via-[#040202]/85 to-transparent md:hidden" />
 
-      {/* Innhold */}
-      <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-6 sm:px-6 md:pt-36 lg:px-8 lg:pt-40">
+      {/* Innhold – ligger over bildet på alle skjermstørrelser */}
+      <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-6 sm:pt-32 md:pt-36 lg:px-8 lg:pt-40">
         <div className="max-w-lg md:max-w-xl">
 
           {/* Tittel */}
