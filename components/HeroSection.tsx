@@ -2,7 +2,11 @@
  * components/HeroSection.tsx
  * Hero-seksjonen på startsiden.
  * Viser tittel, feature-liste og CTA-knapp.
- * Bakgrunnsbilde: /public/images/hero-devices.png
+ *
+ * Responsivt oppsett:
+ *   - Desktop (md+): enhetsbildet ligger som bakgrunn til høyre, tekst over.
+ *   - Mobil (<md):   tekst først, deretter enhetsbildet som egen blokk under.
+ * Bilde: /public/images/hero-devices.png
  */
 
 import Link from "next/link"
@@ -18,21 +22,21 @@ const FEATURES = [
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-background">
+    <section className="relative overflow-hidden bg-background md:min-h-screen">
 
-      {/* Bakgrunnsbilde – laptop og telefon fra Figma */}
-      <div className="pointer-events-none absolute inset-0">
+      {/* Bakgrunnsbilde – kun desktop. På mobil vises bildet som egen blokk under teksten. */}
+      <div className="pointer-events-none absolute inset-0 hidden md:block">
         <Image
           src="/images/hero-devices.png"
           alt="TrenFotball på laptop og mobil"
           fill
-          className="object-cover object-[85%_center] md:object-right"
+          className="object-cover md:object-right"
           priority
         />
       </div>
 
-      {/* Gradient-overlay – gjør venstre side lesbar */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#040202] via-[#040202]/50 via-40% to-transparent" />
+      {/* Gradient-overlay – gjør venstre side lesbar (kun desktop) */}
+      <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#040202] via-[#040202]/50 via-40% to-transparent md:block" />
 
       {/* Innhold */}
       <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-6 sm:pt-32 md:pt-36 lg:px-8 lg:pt-40">
@@ -45,11 +49,11 @@ export function HeroSection() {
             <span className="text-[#F27405]">på minutter</span>
           </h1>
 
-          {/* Feature-liste */}
+          {/* Feature-liste – sirkulære ikon-merker */}
           <ul className="mt-6 space-y-3 sm:mt-8 sm:space-y-4">
             {FEATURES.map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#F27405]/30 bg-[#F27405]/10 sm:h-10 sm:w-10">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#F27405]/40 bg-[#F27405]/10">
                   <Icon className="h-5 w-5 text-[#F27405]" strokeWidth={2} />
                 </div>
                 <span className="text-base text-[#F2F2F2] sm:text-lg">{text}</span>
@@ -61,7 +65,7 @@ export function HeroSection() {
           <div className="mt-8 sm:mt-10">
             <Link
               href="/ovelser"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F27405] px-6 py-4 text-base font-semibold text-[#452101] transition-colors hover:bg-[#e06810] sm:w-auto sm:px-8 sm:py-4 sm:text-lg"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F27405] px-6 py-4 text-base font-semibold text-[#452101] transition-colors hover:bg-[#e06810] sm:w-auto sm:px-8 sm:text-lg"
             >
               Se øvelser
               <ChevronRight className="h-5 w-5" strokeWidth={2} />
@@ -75,6 +79,19 @@ export function HeroSection() {
           </div>
 
         </div>
+
+        {/* Enhetsbilde – kun mobil, vises som egen blokk under innholdet */}
+        <div className="mt-10 md:hidden">
+          <Image
+            src="/images/hero-devices.png"
+            alt="TrenFotball på laptop og mobil"
+            width={3060}
+            height={1721}
+            className="h-auto w-full"
+            priority
+          />
+        </div>
+
       </div>
     </section>
   )

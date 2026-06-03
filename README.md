@@ -103,3 +103,21 @@ Definert som CSS-variabler i `app/globals.css`. Bruk alltid disse, ikke nye hex-
 - `components/` inneholder kun presentasjon; datahenting bor i `lib/`.
 - Datafunksjoner i `lib/exercises.ts` er bevisst tynne slik at de enkelt kan
   byttes ut med Supabase-kall i fase 2 uten å endre komponentene.
+
+---
+
+## Merknader for leveranse / deploy
+
+> **1. NODE_ENV ved bygging.** `npm run build` (Next.js produksjonsbygg) krever
+> `NODE_ENV=production`. Hvis `NODE_ENV` står til `development`, feiler bygget med
+> `Cannot find module for page ...`. Vanlige hostingplattformer (Vercel, Netlify
+> o.l.) setter `NODE_ENV=production` automatisk, så dette gjelder kun manuelle
+> bygg i miljøer der variabelen er overstyrt.
+
+> **2. Fase 2-koblinger (når klienten leverer innhold/tjenester).**
+> - **Vimeo-IDer og øvelsesbilder:** legges inn i `EXERCISES`-arrayet i
+>   `lib/exercises.ts` (`vimeoId` og det valgfrie `image`-feltet).
+> - **Database og innlogging (Supabase):** kobles på `FASE 2`-markørene i
+>   `lib/auth.ts` og `lib/exercises.ts`. Komponentene trenger ingen endring.
+> - **Hemmeligheter:** legg miljøvariabler i `.env.local` (ikke commit den) og
+>   dokumentér nødvendige nøkler i en `.env.example`.
