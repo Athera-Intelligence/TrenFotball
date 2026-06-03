@@ -9,7 +9,7 @@
 "use client"
 
 import Link from "next/link"
-import { Play } from "lucide-react"
+import { Play, SquarePlay } from "lucide-react"
 
 interface ExerciseCardProps {
   id: string
@@ -26,14 +26,22 @@ export function ExerciseCard({ id, number, title, description, image }: Exercise
     <Link href={`/ovelser/${id}`} className="group block">
       <article className="relative h-64 overflow-hidden rounded-lg bg-[#1a1209]">
 
-        {/* Bakgrunnsbilde (valgfritt) */}
-        {image && (
+        {/* Bakgrunnsbilde – ekte bilde om tilgjengelig, ellers stilren placeholder */}
+        {image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={image}
             alt=""
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
+        ) : (
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(242,116,5,0.14),transparent_60%)]">
+            {/* Svakt video-ikon som markerer at bilde kommer senere */}
+            <SquarePlay
+              className="absolute right-5 top-1/2 h-24 w-24 -translate-y-1/2 text-white/[0.04] transition-transform duration-300 group-hover:scale-110"
+              strokeWidth={1.5}
+            />
+          </div>
         )}
 
         {/* Mørk gradient for lesbarhet */}
