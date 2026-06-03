@@ -61,7 +61,7 @@ export function Navbar() {
 
           <Link
             href="/ovelser"
-            className={`rounded-[10px] px-6 py-2 text-base font-medium transition-colors ${
+            className={`rounded-lg px-6 py-2 text-base font-medium transition-colors ${
               onExercisePage
                 ? "bg-[#e06810] text-[#F2F2F2]"
                 : "bg-[#F27405] text-[#452101] hover:bg-[#e06810] hover:text-[#F2F2F2]"
@@ -88,7 +88,7 @@ export function Navbar() {
             <Link href="/om-oss" onClick={() => setMenuOpen(false)} className="text-base font-medium text-[#F2F2F2] hover:text-[#F27405]">
               Om oss
             </Link>
-            <Link href="/ovelser" onClick={() => setMenuOpen(false)} className="rounded-[10px] bg-[#F27405] px-6 py-2 text-center text-base font-medium text-[#452101] hover:bg-[#e06810] hover:text-[#F2F2F2]">
+            <Link href="/ovelser" onClick={() => setMenuOpen(false)} className="rounded-lg bg-[#F27405] px-6 py-2 text-center text-base font-medium text-[#452101] hover:bg-[#e06810] hover:text-[#F2F2F2]">
               Øvelser
             </Link>
           </div>

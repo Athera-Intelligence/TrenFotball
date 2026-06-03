@@ -61,7 +61,7 @@ export function HeroSection() {
           <div className="mt-8 sm:mt-10">
             <Link
               href="/ovelser"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F27405] px-6 py-3.5 text-base font-semibold text-[#F2F2F2] transition-colors hover:bg-[#e06810] sm:w-auto sm:px-8 sm:py-4 sm:text-lg"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F27405] px-6 py-3.5 text-base font-semibold text-[#452101] transition-colors hover:bg-[#e06810] sm:w-auto sm:px-8 sm:py-4 sm:text-lg"
             >
               Se øvelser
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">

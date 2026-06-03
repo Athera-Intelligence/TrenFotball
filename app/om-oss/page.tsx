@@ -48,7 +48,7 @@ export default function AboutPage() {
             <p className="mb-2 text-xs font-semibold uppercase tracking-[3px] text-[#F27405]">
               Om oss
             </p>
-            <h1 className="text-4xl font-extrabold tracking-tight text-[#F2F2F2] sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-bold tracking-tight text-[#F2F2F2] sm:text-5xl lg:text-6xl">
               TrenFotball
             </h1>
           </div>
@@ -134,7 +134,7 @@ export default function AboutPage() {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="mb-4 flex items-center gap-3 text-xl font-bold text-[#F2F2F2]">
+      <h2 className="mb-4 flex items-center gap-3 text-xl font-semibold text-[#F2F2F2]">
         {/* Oransje strek */}
         <span className="h-6 w-[3px] shrink-0 rounded-full bg-[#F27405]" />
         {title}
