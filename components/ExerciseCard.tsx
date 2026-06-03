@@ -39,7 +39,7 @@ export function ExerciseCard({ id, number, title, description }: ExerciseCardPro
 
           {/* Play-ikon – vises kun ved hover */}
           <div className="mt-4 flex items-center gap-2 text-[#F27405] opacity-0 transition-opacity group-hover:opacity-100">
-            <Play className="h-4 w-4 fill-current" />
+            <Play className="h-5 w-5 fill-current" strokeWidth={2} />
             <span className="text-sm font-medium">Se øvelse</span>
           </div>
         </div>

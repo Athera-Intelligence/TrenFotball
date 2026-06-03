@@ -49,7 +49,7 @@ export default async function ExercisePage({ params }: PageProps) {
           href="/ovelser"
           className="mb-6 inline-flex items-center gap-2 text-sm text-[#A1A1AA] transition-colors hover:text-[#F2F2F2]"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-5 w-5" strokeWidth={2} />
           Tilbake til øvelser
         </Link>
 
@@ -71,7 +71,7 @@ export default async function ExercisePage({ params }: PageProps) {
           </div>
 
           {/* Tittel */}
-          <h1 className="mb-4 text-2xl font-bold text-[#F2F2F2] sm:text-3xl">
+          <h1 className="mb-4 text-balance text-4xl font-bold leading-tight text-[#F2F2F2] sm:text-6xl">
             {exercise.title}
           </h1>
 

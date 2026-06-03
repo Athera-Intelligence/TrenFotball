@@ -134,9 +134,9 @@ export default function AboutPage() {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="mb-4 flex items-center gap-3 text-xl font-semibold text-[#F2F2F2]">
+      <h2 className="mb-4 flex items-center gap-3 text-[2rem] font-semibold leading-tight text-[#F2F2F2] sm:text-4xl">
         {/* Oransje strek */}
-        <span className="h-6 w-[3px] shrink-0 rounded-full bg-[#F27405]" />
+        <span className="h-8 w-[3px] shrink-0 rounded-full bg-[#F27405]" />
         {title}
       </h2>
       <div className="text-lg leading-relaxed text-[#A1A1AA]">

@@ -7,7 +7,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { Play, Calendar, Users, CheckCircle } from "lucide-react"
+import { Play, Calendar, Users, CheckCircle, ArrowRight } from "lucide-react"
 
 /* Feature-punkter under tittelen */
 const FEATURES = [
@@ -50,7 +50,7 @@ export function HeroSection() {
             {FEATURES.map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-3">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#F27405]/30 bg-[#F27405]/10 sm:h-10 sm:w-10">
-                  <Icon className="h-4 w-4 text-[#F27405] sm:h-5 sm:w-5" />
+                  <Icon className="h-5 w-5 text-[#F27405]" strokeWidth={2} />
                 </div>
                 <span className="text-base text-[#F2F2F2] sm:text-lg">{text}</span>
               </li>
@@ -61,12 +61,10 @@ export function HeroSection() {
           <div className="mt-8 sm:mt-10">
             <Link
               href="/ovelser"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F27405] px-6 py-3.5 text-base font-semibold text-[#452101] transition-colors hover:bg-[#e06810] sm:w-auto sm:px-8 sm:py-4 sm:text-lg"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F27405] px-6 py-4 text-base font-semibold text-[#452101] transition-colors hover:bg-[#e06810] sm:w-auto sm:px-8 sm:py-4 sm:text-lg"
             >
               Se øvelser
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
+              <ArrowRight className="h-5 w-5" strokeWidth={2} />
             </Link>
 
             {/* Gratis-tekst */}
