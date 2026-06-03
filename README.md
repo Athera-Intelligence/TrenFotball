@@ -12,7 +12,7 @@ alder og nivå. Ingen innlogging i fase 1.
 
 | Område       | Valg                                   |
 | ------------ | -------------------------------------- |
-| Rammeverk    | Next.js 15 (App Router)                |
+| Rammeverk    | Next.js 15                             |
 | Språk        | TypeScript                             |
 | UI           | React 19                               |
 | Styling      | Tailwind CSS v4 (tokens i `globals.css`) |
