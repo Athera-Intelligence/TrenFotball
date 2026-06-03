@@ -81,19 +81,18 @@ export function HeroSection() {
         </div>
 
         {/* Enhetsbilde – kun mobil, vises som egen blokk under innholdet.
-            Bildet beskjæres (object-cover) i en fast 4:3-ramme slik at enhetene
-            blir store og tydelige i stedet for en smal, sammenklemt stripe. */}
-        <div className="relative mt-10 aspect-[4/3] w-full overflow-hidden rounded-xl md:hidden">
+            object-contain viser begge enhetene i sin helhet. Bildets egen
+            bakgrunn er nesten svart (#040202) – samme som sidebakgrunnen –
+            så den tomme plassen rundt smelter sømløst inn. */}
+        <div className="relative mt-8 aspect-square w-full md:hidden">
           <Image
             src="/images/hero-devices.png"
             alt="TrenFotball på laptop og mobil"
             fill
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-contain object-center"
             priority
           />
-          {/* Myk overgang nederst slik at bildet smelter inn i bakgrunnen */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#040202] to-transparent" />
         </div>
 
       </div>
